@@ -110,8 +110,15 @@ the detector misses in a hard frame, says nothing about the label, so neither is
 (`claude-opus-5-5`, low effort) and asks for structured output: is the object there,
 which class, and how the box fits (tight, loose, cut off, shifted, empty). Answers with
 confidence under 0.5 are ignored, and every answer is cached by the crop's hash, so a
-re-run costs nothing. It needs an API key, so it is not part of the published benchmark;
-`tests/test_llm.py` checks the request and the findings against a stub client.
+re-run costs nothing. It needs an API key, so it is not part of the published benchmark
+yet; `tests/test_llm.py` checks the request and the findings against a stub client.
+To score it on the injected set like every other check:
+
+```bash
+uv run labellens bench injected --predictions preds.json --llm --out bench-llm
+```
+
+`--llm-sample 1.0` reviews every box instead of the flagged ones plus 2%.
 
 ## Detector predictions
 

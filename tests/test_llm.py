@@ -37,3 +37,15 @@ def test_reviewer_findings_and_cache(tiny, tmp_path):
 def test_crop_is_jpeg(tiny):
     ds = load(tiny)
     assert crop(ds, ds.boxes[1])[:2] == b"\xff\xd8"
+
+
+def test_bench_and_scan_accept_llm_options(capsys):
+    import pytest as _pt
+
+    from labellens.cli import main
+
+    for cmd in ("scan", "bench"):
+        with _pt.raises(SystemExit) as e:
+            main([cmd, "--help"])
+        assert e.value.code == 0
+        assert "--llm-sample" in capsys.readouterr().out
