@@ -1,0 +1,31 @@
+[project]
+name = "labellens"
+version = "0.1.0"
+description = "Find wrong labels in object-detection datasets: rule checks, a decoder and a detector as second opinions, and optional review by Claude, each measured on injected errors."
+readme = "README.md"
+authors = [
+    { name = "Arsham", email = "arsham7hosseini10@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.80",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "zxing-cpp>=3.2.0.post1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[project.scripts]
+labellens = "labellens.cli:main"

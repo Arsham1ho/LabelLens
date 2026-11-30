@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabelLens: find the wrong labels before a model learns them</title><meta name="description" content="Audit object-detection labels with rule checks and second opinions, each measured on injected errors."><meta name="theme-color" content="#0c0e13"><link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2022%2022%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22rgba%28255%2C255%2C255%2C.12%29%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.4%29%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%229%22%20height%3D%227%22%20rx%3D%221%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%2212.5%22%20r%3D%223.4%22%20fill%3D%22rgba%2812%2C14%2C19%2C.6%29%22%20stroke%3D%22%23ff6a3d%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M16%2015l2.6%202.6%22%20stroke%3D%22%23ff6a3d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"><style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0e13;
+  --glass:rgba(18,20,27,.36);
+  --glass-strong:rgba(18,21,28,.72);
+  --glass-hi:rgba(255,255,255,.075);
+  --rim:rgba(255,255,255,.14);
+  --text:#f3f4f6;--text-2:rgba(236,239,244,.74);--text-3:rgba(236,239,244,.54);
+  --link:#9ccbff;
+  --r-panel:28px;--r-inner:18px;--r-chip:999px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+.backdrop{position:fixed;inset:-40px;z-index:-1;background:var(--bg) center/cover no-repeat;transform:translateZ(0);filter:saturate(1.25) brightness(1.05)}
+.backdrop::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 10%,rgba(12,14,19,0),rgba(12,14,19,.55) 75%),linear-gradient(rgba(12,14,19,.12),rgba(12,14,19,.30))}
+.wrap{max-width:1120px;margin:0 auto;padding:112px 24px 64px}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:10px}
+
+/* glass */
+.glass{position:relative;isolation:isolate;border-radius:var(--r-panel);
+  background:linear-gradient(180deg,var(--glass-hi),rgba(255,255,255,.015) 45%),var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(180%) brightness(.92);backdrop-filter:blur(28px) saturate(180%) brightness(.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.65)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.10) 30%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.28));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(80% 60% at 15% 0%,rgba(255,255,255,.10),transparent 60%)}
+.panel{padding:var(--s7);margin-top:var(--s5)}
+[id]{scroll-margin-top:96px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){
+  .glass{background:var(--glass-strong);-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#15181f}
+}
+
+/* liquid nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:var(--s1);
+  padding:6px 6px 6px 18px;border-radius:var(--r-chip);white-space:nowrap;max-width:calc(100vw - 24px)}
+.nav.lens{-webkit-backdrop-filter:url(#liquid) blur(10px) saturate(180%);backdrop-filter:url(#liquid) blur(10px) saturate(180%)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;margin-right:var(--s3)}
+.brand svg{display:block}
+.nav a.l{color:var(--text-2);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:var(--r-chip);transition:background .2s var(--ease),color .2s var(--ease)}
+.nav a.l:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.nav a.l[aria-current]{color:var(--text);background:rgba(255,255,255,.10)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-chip);font-weight:600;font-size:15px;
+  text-decoration:none;transition:transform .15s var(--ease),background .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-primary{color:#0c0e13;background:linear-gradient(180deg,#fff,#e7eaf0);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 8px 24px -10px rgba(255,255,255,.35)}
+.btn-primary:hover{background:#fff}
+.btn-glass{color:var(--text);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.14)}
+.btn-glass:hover{background:rgba(255,255,255,.14)}
+.nav .btn{height:36px;padding:0 14px;font-size:14px}
+
+/* type */
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
+h1+p{margin-top:var(--s4)}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:0 0 var(--s4);font-weight:650}
+h3{font-size:18px;line-height:1.3;margin:var(--s6) 0 var(--s3);font-weight:600}
+p{margin:0 0 var(--s4);max-width:68ch;color:var(--text-2)}
+.lead{font-size:19px;line-height:1.55;color:var(--text-2);max-width:60ch;margin-top:var(--s5)}
+.muted{color:var(--text-3);font-size:14px}
+code{font:13.5px/1.5 ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:var(--text)}
+pre{margin:var(--s4) 0;padding:var(--s5);border-radius:var(--r-inner);background:rgba(5,6,9,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow-x:auto}
+pre code{background:none;padding:0;font-size:14px;line-height:1.75;color:#dfe3ea}
+ul{padding-left:20px;margin:0 0 var(--s4)}li{color:var(--text-2);margin:6px 0;max-width:72ch}
+strong{color:var(--text);font-weight:600}
+
+/* tables */
+.tbl{overflow-x:auto;margin:var(--s3) 0 var(--s5)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.cols table{width:100%}
+th,td{text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+th{font-weight:600;color:var(--text-3);font-size:13px}
+td{color:var(--text-2)}
+tbody tr:last-child td{border-bottom:0}
+
+/* hero */
+.hero{padding:var(--s8) var(--s7) var(--s7)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:var(--s7);border-top:1px solid rgba(255,255,255,.10);padding-top:var(--s5)}
+.figures div{padding-right:var(--s4)}
+.figures b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:650;font-variant-numeric:tabular-nums}
+.figures span{display:block;color:var(--text-3);font-size:14px;margin-top:6px;line-height:1.4}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5)}
+.shot{position:relative;margin:0;border-radius:var(--r-inner);overflow:hidden;aspect-ratio:4/3;background:#111}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:var(--r-chip);font-size:12.5px;font-weight:550;
+  color:#fff;background:rgba(20,22,28,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12)}
+
+/* results */
+.charts{display:grid;grid-template-columns:3fr 2fr;gap:var(--s6);margin-top:var(--s5)}
+.chart{margin:0}
+.chart figcaption{font-weight:600;font-size:15px;margin-bottom:var(--s2)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 var(--s3);padding:0;list-style:none;font-size:13px;color:var(--text-2)}
+.legend li{display:flex;align-items:center;gap:8px;margin:0}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.meter{display:inline-block;vertical-align:middle;width:84px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-left:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:rgba(236,239,244,.55)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+.misreads{list-style:none;padding:0;margin:var(--s3) 0 0}
+.misreads li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);max-width:none}
+.misreads li:last-child{border-bottom:0}
+.misreads .k{grid-row:span 2;align-self:center;font-size:12px;color:var(--text-3);padding:4px 10px;border-radius:var(--r-chip);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap}
+.misreads .arrow{color:var(--text-3);margin:0 6px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s7);margin:var(--s5) 0 0}
+.steps li{counter-increment:s;margin:0;max-width:none;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--text);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.steps b{display:block;color:var(--text);margin-bottom:4px}
+.pending{display:flex;gap:14px;align-items:flex-start;padding:var(--s4) var(--s5);border-radius:var(--r-inner);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#d28e05;margin-top:9px;box-shadow:0 0 0 4px rgba(210,142,5,.2)}
+footer{margin:var(--s7) 0 0;color:var(--text-3);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+img.wide{max-width:100%;display:block;border-radius:var(--r-inner);margin:var(--s3) 0 var(--s5)}
+
+/* tooltip */
+.tip{position:fixed;z-index:20;pointer-events:none;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--text);
+  background:rgba(18,20,26,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px -10px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;font-variant-numeric:tabular-nums}
+.tip.on{opacity:1;transform:none}
+[data-tip]{cursor:default}
+[data-tip]:focus{outline:none}
+.hit:hover+.mk,.hit:focus+.mk{r:6}
+
+/* chart interactions */
+.chart figcaption span,.heat figcaption span{display:block;font-weight:400;font-size:13px;color:var(--text-3);margin-top:2px}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 8px;margin:-4px -8px;border-radius:8px;color:var(--text-2)}
+.legend button:hover,.legend button:focus-visible{background:rgba(255,255,255,.08);color:var(--text)}
+.lc .ln,.lc .pt,.lc .el{transition:opacity .18s var(--ease)}
+.lc .dim:not(.band){opacity:.16}
+.lc .band{transition:opacity .2s var(--ease)}
+.tip span{color:var(--text-3)}
+.bar:hover path:first-of-type,.bar:focus path:first-of-type{filter:brightness(1.18)}
+.chart.wide{margin-top:var(--s5)}
+
+/* heatmap */
+.heat{margin:var(--s6) 0 0}
+.heat figcaption{font-weight:600;font-size:15px;margin-bottom:var(--s3)}
+.heat table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+.heat thead th:first-child,.heat tbody th{width:120px}
+.heat th{border:0;padding:6px 12px 6px 0;font-size:13px}
+.heat thead th{text-align:center;padding:0 4px 6px}
+.heat td{border:0;text-align:center;padding:14px 6px;border-radius:8px;font-weight:600;font-size:14px;cursor:default}
+.heat td:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.scale{display:flex;align-items:center;gap:3px;margin-top:var(--s3);font-size:12px;color:var(--text-3)}
+.scale i{width:36px;height:8px;border-radius:2px;display:block}.scale span{margin:0 6px}
+
+/* explorer */
+.explorer{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s6);align-items:center;margin-top:var(--s5)}
+.ex-img{position:relative;margin:0;border-radius:var(--r-inner);overflow:hidden;aspect-ratio:4/3;background:#111;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -24px rgba(0,0,0,.7)}
+.ex-img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;right:12px;padding:6px 12px 6px 28px;border-radius:var(--r-chip);font-size:13px;font-weight:600;color:#fff;
+  background:rgba(20,22,28,.5);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
+.badge::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%}
+.badge.ok::before{background:#2fd17c;box-shadow:0 0 0 3px rgba(47,209,124,.25)}
+.badge.no::before{background:#ff5a5a;box-shadow:0 0 0 3px rgba(255,90,90,.25)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:var(--r-chip);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);width:max-content;max-width:100%}
+.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:var(--r-chip);font-size:14px;color:var(--text-2);transition:background .2s var(--ease),color .2s}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected=true]{color:#0c0e13;background:linear-gradient(180deg,#fff,#e5e8ee);font-weight:600}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.range{margin-top:var(--s5)}
+.range label{display:flex;justify-content:space-between;font-size:14px;color:var(--text-2);margin-bottom:10px}
+.range output{color:var(--text);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fff,#dfe3ea);
+  box-shadow:0 2px 8px rgba(0,0,0,.4),inset 0 -1px 0 rgba(0,0,0,.15);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-top:8px}
+
+/* pipeline */
+.pipe{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);counter-reset:p}
+.pipe li{margin:0;max-width:none;counter-increment:p}
+.pipe figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pipe img{width:100%;height:100%;object-fit:cover;display:block}
+.pipe b{display:flex;align-items:center;gap:8px;color:var(--text);font-size:15px;margin:12px 0 4px}
+.pipe b::before{content:counter(p);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
+  background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.pipe span{display:block;font-size:13.5px;line-height:1.45;color:var(--text-3)}
+
+/* grade ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);margin-top:var(--s5)}
+.rung{border-radius:var(--r-inner);padding:var(--s3);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.rung img{width:100%;display:block;border-radius:8px;background:#e0e0e0}
+.rung h4{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 8px;font-size:15px}
+.rung h4 b{font-size:28px;line-height:1;letter-spacing:-.02em}
+.rung dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+.rung dt{color:var(--text-3)}.rung dd{margin:0;color:var(--text-2);text-align:right}
+.rung .why{font-size:12px;color:var(--text-3);margin:8px 0 0;line-height:1.4}
+
+/* copy button */
+pre{position:relative}
+.copy{position:absolute;top:10px;right:10px;font:600 12px/1 inherit;font-family:inherit;color:var(--text-2);padding:7px 11px;border:0;border-radius:var(--r-chip);
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer}
+.copy:hover{color:var(--text);background:rgba(255,255,255,.14)}
+.section-lead{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap}
+.section-lead p{margin-bottom:0}
+.kicker{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+
+@media (max-width:980px){.pipe{grid-template-columns:repeat(3,1fr)}.ladder{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.explorer{grid-template-columns:1fr}}
+@media (max-width:560px){.pipe,.ladder{grid-template-columns:1fr 1fr}.heat td{min-width:64px;padding:10px 4px}}
+@media (max-width:860px){
+  .panel,.hero{padding:var(--s6) var(--s5)}
+  .charts,.cols,.steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .figures{grid-template-columns:1fr 1fr;row-gap:var(--s5)}
+  .nav a.opt{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding-top:96px}
+  .nav{padding-left:14px}.brand span{display:none}
+  h1 br{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="n"/>
+<feGaussianBlur in="n" stdDeviation="2" result="b"/>
+<feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="backdrop" style="background-image:url(bg.jpg)"></div><nav class="nav glass" aria-label="Site"><a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)"/><rect x="5" y="6" width="9" height="7" rx="1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="13.5" cy="12.5" r="3.4" fill="rgba(12,14,19,.6)" stroke="#ff6a3d" stroke-width="1.6"/><path d="M16 15l2.6 2.6" stroke="#ff6a3d" stroke-width="1.8" stroke-linecap="round"/></svg><span>LabelLens</span></a><a class="l opt" href="index.html#caught">Caught</a><a class="l" href="index.html#bench">Benchmark</a><a class="l opt" href="index.html#how">How</a><a class="l" href="report/index.html">Demo report</a><a class="btn btn-glass" href="https://github.com/Arsham1ho/LabelLens">GitHub</a></nav><main class="wrap">
+<header class="glass hero">
+  <h1>Find the wrong labels<br>before a model learns them.</h1>
+  <p class="lead">LabelLens audits object-detection datasets (COCO or YOLO). Rule checks catch broken boxes, duplicates and bad
+  images; a barcode decoder, a trained detector and, optionally, Claude give a second opinion on every label. Every check's precision
+  is measured on a dataset with known, injected errors.</p>
+  <div class="cta"><a class="btn btn-primary" href="https://github.com/Arsham1ho/LabelLens">View on GitHub</a><a class="btn btn-glass" href="report/index.html">Demo report</a>
+  <a class="btn btn-glass" href="#bench">Benchmark</a></div>
+  <div class="figures">
+    <div><b>93%</b><span>precision over 94 flagged boxes and images</span></div>
+    <div><b>96%</b><span>of 80 injected errors caught</span></div>
+    <div><b>100%</b><span>precision of the rule and decoder checks alone</span></div>
+    <div><b>15</b><span>checks, each scored on its own</span></div>
+  </div>
+</header>
+
+<section class="glass panel" id="caught" aria-labelledby="g"><h2 id="g">One of each, caught</h2>
+<p>A real finding for every kind of injected error. The label under review is <span class="key" style="background:#ff6a3d"></span>orange;
+what a second opinion saw is <span class="key" style="background:#338ced"></span>blue.</p>
+<div class="cards"><article class="card"><figure><img src="img/caught_shift.jpg" alt="Shifted box" loading="lazy" width="400" height="300"><span class="score">decoder.box_fit</span></figure><div class="meta"><span>Shifted box</span><ul><li>box overlaps the decoded QR Code with IoU 0.37</li></ul></div></article><article class="card"><figure><img src="img/caught_loose.jpg" alt="Loose box" loading="lazy" width="400" height="300"><span class="score">detector.box_fit</span></figure><div class="meta"><span>Loose box</span><ul><li>the detector&#x27;s box (0.97) overlaps this one with IoU 0.36: loose, cut or shifted</li></ul></div></article><article class="card"><figure><img src="img/caught_cut.jpg" alt="Cut-off box" loading="lazy" width="400" height="300"><span class="score">decoder.box_shifted</span></figure><div class="meta"><span>Cut-off box</span><ul><li>a EAN-13 decodes just outside this box; the box is probably shifted or cut short</li></ul></div></article><article class="card"><figure><img src="img/caught_wrong_class.jpg" alt="Wrong class" loading="lazy" width="400" height="300"><span class="score">detector.wrong_class</span></figure><div class="meta"><span>Wrong class</span><ul><li>labelled code128, detector says qr (0.97)</li></ul></div></article><article class="card"><figure><img src="img/caught_spurious.jpg" alt="Box on nothing" loading="lazy" width="400" height="300"><span class="score">detector.unsupported</span></figure><div class="meta"><span>Box on nothing</span><ul><li>the detector finds the other objects in this image but nothing here</li></ul></div></article><article class="card"><figure><img src="img/caught_duplicate.jpg" alt="Duplicate box" loading="lazy" width="400" height="300"><span class="score">duplicates.box</span></figure><div class="meta"><span>Duplicate box</span><ul><li>duplicates box 496 (IoU 0.94)</li></ul></div></article><article class="card"><figure><img src="img/caught_degenerate.jpg" alt="Squashed box" loading="lazy" width="400" height="300"><span class="score">geometry.degenerate</span></figure><div class="meta"><span>Squashed box</span><ul><li>box is 644.7 x 1.8 px</li></ul></div></article><article class="card"><figure><img src="img/caught_outside.jpg" alt="Box outside the image" loading="lazy" width="400" height="300"><span class="score">geometry.outside</span></figure><div class="meta"><span>Box outside the image</span><ul><li>box extends 56 px outside the 960x720 image</li></ul></div></article><article class="card"><figure><img src="img/caught_missing.jpg" alt="Missing label" loading="lazy" width="400" height="300"><span class="score">detector.unlabeled</span></figure><div class="meta"><span>Missing label</span><ul><li>the detector finds a qr (0.98) with no label</li></ul></div></article><article class="card"><figure><img src="img/caught_duplicate_image.jpg" alt="Duplicate image" loading="lazy" width="400" height="300"><span class="score">duplicates.image</span></figure><div class="meta"><span>Duplicate image</span><ul><li>near-identical to image 90 (hash distance 0, pixel difference 0.0)</li></ul></div></article><article class="card"><figure><img src="img/caught_blur_image.jpg" alt="Blurred image" loading="lazy" width="400" height="300"><span class="score">quality.blur</span></figure><div class="meta"><span>Blurred image</span><ul><li>soft edges: 0.51 per unit contrast on the labelled object, Laplacian to gradient energy 0.021</li></ul></div></article><article class="card"><figure><img src="img/caught_dark_image.jpg" alt="Underexposed image" loading="lazy" width="400" height="300"><span class="score">quality.dark</span></figure><div class="meta"><span>Underexposed image</span><ul><li>underexposed: 99% of pixels are below 41/255 (mean 20)</li></ul></div></article></div></section>
+
+<section class="glass panel" id="bench" aria-labelledby="b"><h2 id="b">Precision of every check</h2>
+<p>80 errors injected into 1,010 images of the BarcodeStress retail set (seed 1): 5% of boxes
+damaged one of nine ways, plus duplicated, blurred and underexposed images. A finding is correct when it points at an injected error;
+the base set's own labels are exact, so everything else counts against the check. Detector: YOLOv8n checkpoint after 6 of 30 epochs.</p>
+<div class="tbl"><table><thead><tr><th>check</th><th>correct</th><th>precision</th><th>errors it caught</th></tr></thead><tbody><tr><td>duplicates.image</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>duplicate image 10</td></tr><tr><td>quality.blur</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>blur image 10</td></tr><tr><td>quality.dark</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>dark image 10</td></tr><tr><td>decoder.unlabeled</td><td class=num>7 of 7</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>degenerate 4, missing 2, outside 1</td></tr><tr><td>detector.unsupported</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>spurious 5</td></tr><tr><td>duplicates.box</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>duplicate 5</td></tr><tr><td>geometry.degenerate</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>degenerate 5</td></tr><tr><td>geometry.outside</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>outside 5</td></tr><tr><td>decoder.box_shifted</td><td class=num>2 of 2</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>cut 2</td></tr><tr><td>decoder.wrong_class</td><td class=num>2 of 2</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>wrong class 2</td></tr><tr><td>decoder.box_cut</td><td class=num>1 of 1</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>cut 1</td></tr><tr><td>decoder.box_fit</td><td class=num>1 of 1</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td><td class=msg>shift 1</td></tr><tr><td>detector.unlabeled</td><td class=num>15 of 16</td><td>94%<span class="meter" aria-hidden="true"><i style="width:94%"></i></span></td><td class=msg>degenerate 5, missing 5, outside 5</td></tr><tr><td>detector.box_fit</td><td class=num>17 of 19</td><td>89%<span class="meter" aria-hidden="true"><i style="width:89%"></i></span></td><td class=msg>cut 6, loose 6, shift 5</td></tr><tr><td>detector.wrong_class</td><td class=num>5 of 9</td><td>56%<span class="meter" aria-hidden="true"><i style="width:56%"></i></span></td><td class=msg>wrong class 5</td></tr></tbody></table></div>
+<h3>Recall by error type</h3><div class="tbl"><table><thead><tr><th>injected error</th><th>caught</th><th>recall</th></tr></thead><tbody><tr><td>shift</td><td class=num>5 of 6</td><td>83%<span class="meter" aria-hidden="true"><i style="width:83%"></i></span></td></tr><tr><td>loose</td><td class=num>6 of 6</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>cut</td><td class=num>6 of 6</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>wrong class</td><td class=num>5 of 6</td><td>83%<span class="meter" aria-hidden="true"><i style="width:83%"></i></span></td></tr><tr><td>spurious</td><td class=num>5 of 6</td><td>83%<span class="meter" aria-hidden="true"><i style="width:83%"></i></span></td></tr><tr><td>duplicate</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>degenerate</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>outside</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>missing</td><td class=num>5 of 5</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>duplicate image</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>blur image</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr><tr><td>dark image</td><td class=num>10 of 10</td><td>100%<span class="meter" aria-hidden="true"><i style="width:100%"></i></span></td></tr></tbody></table></div></section>
+
+<section class="glass panel" id="how" aria-labelledby="h"><h2 id="h">How it decides</h2>
+<ol class="steps">
+<li><b>Rules</b>Degenerate and out-of-frame boxes, duplicate boxes (IoU 0.85), and class balance. Aspect-ratio outliers are opt-in: on tilted,
+variable-length symbols they were 14% precise.</li>
+<li><b>Duplicate images</b>A 256-bit difference hash picks candidates generously; the 64x48 pixel difference decides (mean 1.5 or less and
+99th percentile 6 or less), so frames that share a background but not a label are kept apart.</li>
+<li><b>Blur and exposure</b>Blur needs soft edges on the labelled object and little second-derivative energy in the frame; either alone also fires
+on glare. Underexposed means nothing in the frame is bright, not just a low mean.</li>
+<li><b>Decoder</b>zxing-cpp reads every symbol and says what and where it really is. Reads that match a box's class confirm it; a UPC-E read out
+of an EAN-13 is a fragment, not a wrong class.</li>
+<li><b>Detector</b>A YOLOv8n trained on separate BarcodeStress images. A label it cannot support is only reported when it does find the other
+objects in that image, so hard frames do not flood the report.</li>
+<li><b>Claude (optional)</b><code>--llm</code> sends a crop of every flagged box and a 2% sample to Claude, which answers with structured output:
+is the object there, which class, is the box tight. Answers are cached. Not part of this benchmark: it needs an API key.</li>
+</ol></section>
+
+<section class="glass panel" aria-labelledby="real"><h2 id="real">On real photos</h2>
+<p>150 camera-phone photos of product barcodes from the ArTe-Lab collection (CC BY 3.0), labelled from the
+authors' pixel masks. LabelLens raised <strong>0 box findings</strong> and 2 image findings: the two frames below,
+both genuinely out of focus.</p><div class="cards"><article class="card"><figure><img src="img/real_81.jpg" alt="real photo flagged quality.blur" loading="lazy"></figure><div class="meta"><span>IMAG0468.jpg</span><ul><li><b>quality.blur</b>soft edges: 0.60 per unit contrast on the labelled object, Laplacian to gradient energy 0.023</li></ul></div></article><article class="card"><figure><img src="img/real_87.jpg" alt="real photo flagged quality.blur" loading="lazy"></figure><div class="meta"><span>IMAG0474.jpg</span><ul><li><b>quality.blur</b>soft edges: 0.64 per unit contrast on the labelled object, Laplacian to gradient energy 0.019</li></ul></div></article></div></section>
+
+<section class="glass panel" aria-labelledby="u"><h2 id="u">Use it</h2>
+<pre><code>git clone https://github.com/Arsham1ho/LabelLens && cd LabelLens && uv sync
+uv run labellens scan path/to/dataset --out report            # COCO json, folder with annotations/coco.json, or YOLO folder
+uv run labellens scan path/to/dataset --predictions preds.json # add a detector's second opinion
+uv run labellens scan path/to/dataset --llm                    # add Claude's review (needs ANTHROPIC_API_KEY)
+uv run labellens inject path/to/dataset --out injected --rate 0.05
+uv run labellens bench injected --predictions preds.json       # score every check</code></pre>
+</section>
+<footer><span>MIT licence. Benchmark images from <a href="https://github.com/Arsham1ho/BarcodeStress">BarcodeStress</a>; real photos from ArTe-Lab (CC BY 3.0).</span><span>Seyedarsham Hosseini</span></footer>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s4);margin-top:var(--s4)}
+.card{border-radius:var(--r-inner);overflow:hidden;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column}
+.card figure{margin:0;position:relative;aspect-ratio:4/3;background:#141210}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.card .score{position:absolute;top:8px;right:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;
+  background:rgba(20,22,28,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-variant-numeric:tabular-nums}
+.card .meta{padding:12px 14px 14px}
+.card .meta>span{font-size:12px;color:var(--text-3)}
+.card ul{list-style:none;padding:0;margin:6px 0 0}.card li{font-size:13px;line-height:1.45;margin:6px 0;color:var(--text-2);max-width:none}
+.card li b{display:block;font-size:12px;color:var(--text);font-weight:600}
+.summary th.grp{padding-top:18px;color:var(--text);font-size:14px}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+table.all td.msg,td.msg{white-space:normal;min-width:280px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 2px;vertical-align:baseline}
+</style></main><script>
+(()=>{const n=document.querySelector('.nav');
+ if(n&&navigator.userAgentData&&!matchMedia('(prefers-reduced-transparency: reduce)').matches)n.classList.add('lens');
+ const t=document.createElement('div');t.className='tip';t.setAttribute('role','status');document.body.appendChild(t);
+ const show=(e,el)=>{t.innerHTML=el.dataset.tip;t.classList.add('on');const r=el.getBoundingClientRect();
+  const x=e&&e.clientX?e.clientX:r.left+r.width/2, y=e&&e.clientY?e.clientY:r.top;
+  const w=t.offsetWidth;t.style.left=Math.min(innerWidth-w-8,Math.max(8,x-w/2))+'px';t.style.top=Math.max(8,y-t.offsetHeight-14)+'px'};
+ document.querySelectorAll('[data-tip]').forEach(el=>{
+  el.addEventListener('pointermove',e=>show(e,el));el.addEventListener('focus',()=>show(null,el));
+  ['pointerleave','blur'].forEach(v=>el.addEventListener(v,()=>t.classList.remove('on')))});
+ document.querySelectorAll('[data-chart=lines]').forEach(f=>{
+  const set=s=>{f.dataset.focus=s||'';f.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('dim',!!s&&el.dataset.s!==s));
+   f.querySelectorAll('.band').forEach(b=>b.setAttribute('opacity',b.dataset.s===s?.18:0))};
+  f.querySelectorAll('.lg').forEach(b=>{['pointerenter','focus'].forEach(v=>b.addEventListener(v,()=>set(b.dataset.s)));
+   ['pointerleave','blur'].forEach(v=>b.addEventListener(v,()=>set('')))});
+  f.querySelectorAll('.pt').forEach(p=>{p.addEventListener('pointerenter',()=>set(p.dataset.s));p.addEventListener('pointerleave',()=>set(''))})});
+ document.querySelectorAll('.explorer').forEach(x=>{
+  const data=JSON.parse(x.querySelector('script[type="application/json"]').textContent);
+  const img=x.querySelector('.ex-img img'),badge=x.querySelector('.badge'),range=x.querySelector('input'),out=x.querySelector('output');
+  let cond=x.querySelector('[role=tab][aria-selected=true]').dataset.c;
+  Object.values(data).flat().forEach(f=>{const i=new Image();i.src=f[1]});
+  const draw=()=>{const s=+range.value,f=s===0?data.clean[0]:data[cond][s-1];img.src=f[1];
+   img.alt=(s===0?'clean':cond.replace('_',' ')+' severity '+s);out.textContent=s===0?'clean':'severity '+s;
+   badge.textContent=f[2]?'Decoded':'Not read';badge.className='badge '+(f[2]?'ok':'no')};
+  x.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+   x.querySelectorAll('[role=tab]').forEach(o=>o.setAttribute('aria-selected',o===b));cond=b.dataset.c;
+   if(+range.value===0)range.value=2;draw()}));
+  range.addEventListener('input',draw);draw()});
+ document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.className='copy';
+  b.textContent='Copy';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText.replace(/Copy(ed)?$/,'').trim());
+  b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)}catch(e){b.textContent='Select and copy'}});p.appendChild(b)});
+})();
+</script></body></html>

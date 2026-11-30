@@ -1,0 +1,108 @@
+score,check,level,image_id,box_id,message
+1.00,geometry.degenerate,box,122,122,box is 300.2 x 1.5 px
+1.00,geometry.degenerate,box,123,123,box is 91.0 x 0.7 px
+1.00,geometry.degenerate,box,378,378,box is 644.7 x 1.8 px
+1.00,geometry.degenerate,box,961,961,box is 250.6 x 0.9 px
+1.00,geometry.degenerate,box,975,975,box is 558.2 x 1.2 px
+1.00,geometry.outside,box,772,772,box extends 56 px outside the 960x720 image
+0.99,detector.unlabeled,image,451,,the detector finds a qr (0.99) with no label
+0.99,detector.wrong_class,box,443,443,"labelled code128, detector says qr (0.97)"
+0.98,detector.unlabeled,image,132,,the detector finds a qr (0.98) with no label
+0.98,detector.wrong_class,box,398,398,"labelled ean13, detector says code128 (0.96)"
+0.97,detector.unlabeled,image,484,,the detector finds a qr (0.97) with no label
+0.97,detector.unlabeled,image,378,,the detector finds a code128 (0.97) with no label
+0.97,detector.unlabeled,image,961,,the detector finds a ean13 (0.97) with no label
+0.97,detector.unlabeled,image,836,,the detector finds a code128 (0.97) with no label
+0.96,detector.unlabeled,image,772,,the detector finds a code128 (0.96) with no label
+0.95,detector.wrong_class,box,788,788,"labelled code128, detector says qr (0.90)"
+0.95,duplicates.image,image,1001,,"near-identical to image 90 (hash distance 0, pixel difference 0.0)"
+0.95,duplicates.image,image,1009,,"near-identical to image 128 (hash distance 1, pixel difference 0.1)"
+0.95,duplicates.image,image,1002,,"near-identical to image 145 (hash distance 1, pixel difference 0.1)"
+0.95,duplicates.image,image,1010,,"near-identical to image 365 (hash distance 2, pixel difference 0.1)"
+0.95,duplicates.image,image,1005,,"near-identical to image 370 (hash distance 2, pixel difference 0.1)"
+0.95,duplicates.image,image,1003,,"near-identical to image 383 (hash distance 3, pixel difference 0.1)"
+0.95,duplicates.image,image,1008,,"near-identical to image 385 (hash distance 2, pixel difference 0.1)"
+0.95,duplicates.image,image,1004,,"near-identical to image 560 (hash distance 2, pixel difference 0.1)"
+0.95,duplicates.image,image,1007,,"near-identical to image 965 (hash distance 1, pixel difference 0.0)"
+0.95,duplicates.image,image,1006,,"near-identical to image 993 (hash distance 4, pixel difference 0.1)"
+0.95,detector.unlabeled,image,122,,the detector finds a code128 (0.95) with no label
+0.95,detector.unlabeled,image,975,,the detector finds a code128 (0.95) with no label
+0.94,quality.dark,image,143,,underexposed: 99% of pixels are below 30/255 (mean 28)
+0.93,detector.unlabeled,image,979,,the detector finds a qr (0.93) with no label
+0.93,detector.wrong_class,box,468,468,"labelled qr, detector says datamatrix (0.86)"
+0.93,quality.dark,image,220,,underexposed: 99% of pixels are below 31/255 (mean 16)
+0.93,quality.dark,image,779,,underexposed: 99% of pixels are below 31/255 (mean 26)
+0.93,detector.unlabeled,image,123,,the detector finds a qr (0.93) with no label
+0.93,detector.unlabeled,image,525,,the detector finds a code128 (0.93) with no label
+0.93,geometry.outside,box,979,979,box extends 33 px outside the 960x720 image
+0.92,quality.dark,image,784,,underexposed: 99% of pixels are below 32/255 (mean 26)
+0.91,detector.wrong_class,box,264,264,"labelled code128, detector says qr (0.83)"
+0.91,detector.wrong_class,box,416,416,"labelled qr, detector says datamatrix (0.81)"
+0.90,decoder.unlabeled,image,122,,"a Code 128 (524Q9A) decodes at (586, 223) where nothing is labelled"
+0.90,decoder.unlabeled,image,378,,"a Code 128 (1W5KGY02KJ8U) decodes at (472, 472) where nothing is labelled"
+0.90,decoder.unlabeled,image,451,,"a QR Code (https://id.gs1.org/01/04) decodes at (431, 256) where nothing is labelled"
+0.90,decoder.unlabeled,image,525,,"a Code 128 (GU6A0H61B) decodes at (550, 490) where nothing is labelled"
+0.90,decoder.unlabeled,image,772,,"a Code 128 (AZF8SW) decodes at (450, 328) where nothing is labelled"
+0.90,decoder.unlabeled,image,961,,"a EAN-13 (4071814729766) decodes at (372, 326) where nothing is labelled"
+0.90,decoder.unlabeled,image,975,,"a Code 128 (1Y78P79W3AMH1E) decodes at (540, 510) where nothing is labelled"
+0.90,decoder.wrong_class,box,398,398,labelled ean13 but decodes as Code 128
+0.90,decoder.wrong_class,box,788,788,labelled code128 but decodes as QR Code
+0.90,duplicates.box,box,260,1010,duplicates box 260 (IoU 0.96)
+0.90,duplicates.box,box,396,1008,duplicates box 396 (IoU 0.95)
+0.90,duplicates.box,box,408,1009,duplicates box 408 (IoU 0.92)
+0.90,duplicates.box,box,446,1011,duplicates box 446 (IoU 0.94)
+0.90,duplicates.box,box,496,1004,duplicates box 496 (IoU 0.94)
+0.90,quality.dark,image,438,,underexposed: 99% of pixels are below 34/255 (mean 15)
+0.88,quality.dark,image,295,,underexposed: 99% of pixels are below 36/255 (mean 16)
+0.88,quality.dark,image,604,,underexposed: 99% of pixels are below 36/255 (mean 25)
+0.84,geometry.outside,box,484,484,box extends 24 px outside the 960x720 image
+0.83,quality.dark,image,185,,underexposed: 99% of pixels are below 41/255 (mean 16)
+0.83,quality.dark,image,729,,underexposed: 99% of pixels are below 41/255 (mean 20)
+0.83,detector.unlabeled,image,623,,the detector finds a datamatrix (0.83) with no label
+0.83,detector.wrong_class,box,595,595,"labelled datamatrix, detector says qr (0.65)"
+0.82,quality.blur,image,1000,,"soft edges: 0.51 per unit contrast on the labelled object, Laplacian to gradient energy 0.021"
+0.81,quality.blur,image,354,,"soft edges: 0.52 per unit contrast on the labelled object, Laplacian to gradient energy 0.011"
+0.81,detector.wrong_class,box,20,20,"labelled qr, detector says datamatrix (0.62)"
+0.81,quality.blur,image,984,,"soft edges: 0.52 per unit contrast on the labelled object, Laplacian to gradient energy 0.017"
+0.80,detector.box_fit,box,84,84,"the detector's box (0.88) overlaps this one with IoU 0.20: loose, cut or shifted"
+0.80,decoder.box_shifted,box,298,298,a EAN-13 decodes just outside this box; the box is probably shifted or cut short
+0.80,decoder.box_shifted,box,962,962,a EAN-13 decodes just outside this box; the box is probably shifted or cut short
+0.80,quality.blur,image,26,,"soft edges: 0.54 per unit contrast on the labelled object, Laplacian to gradient energy 0.011"
+0.80,detector.unlabeled,image,117,,the detector finds a qr (0.80) with no label
+0.78,quality.dark,image,858,,underexposed: 99% of pixels are below 46/255 (mean 26)
+0.77,detector.wrong_class,box,706,706,"labelled datamatrix, detector says qr (0.54)"
+0.77,quality.blur,image,471,,"soft edges: 0.60 per unit contrast on the labelled object, Laplacian to gradient energy 0.016"
+0.75,detector.unsupported,box,138,1003,the detector finds the other objects in this image but nothing here
+0.75,detector.unsupported,box,300,1005,the detector finds the other objects in this image but nothing here
+0.75,detector.unsupported,box,720,1001,the detector finds the other objects in this image but nothing here
+0.75,detector.unsupported,box,745,1006,the detector finds the other objects in this image but nothing here
+0.75,detector.unsupported,box,909,1002,the detector finds the other objects in this image but nothing here
+0.75,detector.box_fit,box,322,322,"the detector's box (0.90) overlaps this one with IoU 0.25: loose, cut or shifted"
+0.74,quality.blur,image,738,,"soft edges: 0.65 per unit contrast on the labelled object, Laplacian to gradient energy 0.009"
+0.74,quality.blur,image,923,,"soft edges: 0.65 per unit contrast on the labelled object, Laplacian to gradient energy 0.008"
+0.72,quality.blur,image,454,,"soft edges: 0.69 per unit contrast on the labelled object, Laplacian to gradient energy 0.007"
+0.71,detector.box_fit,box,907,907,"the detector's box (0.94) overlaps this one with IoU 0.29: loose, cut or shifted"
+0.71,geometry.outside,box,117,117,box extends 11 px outside the 960x720 image
+0.71,detector.box_fit,box,34,34,"the detector's box (0.97) overlaps this one with IoU 0.29: loose, cut or shifted"
+0.71,detector.unlabeled,image,73,,the detector finds a ean13 (0.71) with no label
+0.70,quality.blur,image,679,,"soft edges: 0.71 per unit contrast on the labelled object, Laplacian to gradient energy 0.007"
+0.70,decoder.box_cut,box,893,893,the decoded symbol runs past the box edge; the box is cut short or shifted
+0.69,detector.box_fit,box,670,670,"the detector's box (0.62) overlaps this one with IoU 0.31: loose, cut or shifted"
+0.68,detector.box_fit,box,279,279,"the detector's box (0.96) overlaps this one with IoU 0.32: loose, cut or shifted"
+0.68,detector.box_fit,box,816,816,"the detector's box (0.93) overlaps this one with IoU 0.32: loose, cut or shifted"
+0.67,geometry.outside,box,623,623,box extends 7 px outside the 960x720 image
+0.67,detector.box_fit,box,733,733,"the detector's box (0.87) overlaps this one with IoU 0.33: loose, cut or shifted"
+0.66,detector.box_fit,box,841,841,"the detector's box (0.97) overlaps this one with IoU 0.34: loose, cut or shifted"
+0.65,detector.box_fit,box,240,240,"the detector's box (0.96) overlaps this one with IoU 0.35: loose, cut or shifted"
+0.64,detector.box_fit,box,27,27,"the detector's box (0.97) overlaps this one with IoU 0.36: loose, cut or shifted"
+0.63,quality.blur,image,415,,"soft edges: 0.85 per unit contrast on the labelled object, Laplacian to gradient energy 0.015"
+0.63,decoder.box_fit,box,798,798,box overlaps the decoded QR Code with IoU 0.37
+0.63,detector.box_fit,box,798,798,"the detector's box (0.99) overlaps this one with IoU 0.37: loose, cut or shifted"
+0.55,detector.box_fit,box,298,298,"the detector's box (0.97) overlaps this one with IoU 0.45: loose, cut or shifted"
+0.53,detector.box_fit,box,749,749,"the detector's box (0.98) overlaps this one with IoU 0.47: loose, cut or shifted"
+0.52,detector.box_fit,box,962,962,"the detector's box (0.95) overlaps this one with IoU 0.48: loose, cut or shifted"
+0.51,detector.box_fit,box,62,62,"the detector's box (0.97) overlaps this one with IoU 0.49: loose, cut or shifted"
+0.51,detector.box_fit,box,893,893,"the detector's box (0.98) overlaps this one with IoU 0.49: loose, cut or shifted"
+0.51,detector.box_fit,box,124,124,"the detector's box (0.62) overlaps this one with IoU 0.49: loose, cut or shifted"
+0.51,detector.box_fit,box,248,248,"the detector's box (0.90) overlaps this one with IoU 0.49: loose, cut or shifted"
+0.50,detector.unlabeled,image,488,,the detector finds a qr (0.50) with no label
