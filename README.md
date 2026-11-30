@@ -2,7 +2,8 @@
 
 **Find the wrong labels in an object-detection dataset before a model learns them.**
 Rule checks catch broken boxes, duplicates and bad images; a barcode decoder, a trained
-detector and, optionally, Claude give a second opinion on every label. The precision of
+detector, a local vision-language model (CLIP) and, optionally, Claude give a second
+opinion on every label. The precision of
 every check is measured on a dataset with known, injected errors.
 
 [![ci](https://github.com/Arsham1ho/LabelLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Arsham1ho/LabelLens/actions/workflows/ci.yml)
@@ -23,6 +24,7 @@ or where the decoder read the symbol).
 git clone https://github.com/Arsham1ho/LabelLens && cd LabelLens && uv sync
 uv run labellens scan path/to/dataset --out report             # COCO json, a folder with annotations/coco.json, or a YOLO folder
 uv run labellens scan path/to/dataset --predictions preds.json  # add a detector's second opinion
+uv run labellens scan path/to/dataset --vlm vlm.json            # add a local vision model's view of every box
 uv run labellens scan path/to/dataset --llm                     # add Claude's review (needs ANTHROPIC_API_KEY)
 ```
 
@@ -45,8 +47,10 @@ else counts against the check.
 
 | | flagged | precision | recall |
 |---|---|---|---|
-| all checks | 93 | **96%** | **99%** of 80 errors |
+| rules, decoder and detector (the default) | 93 | **96%** | **99%** of 80 errors |
 | rules and decoder only | 58 | **100%** | 66% |
+| rules, decoder and CLIP (no trained model) | 84 | 80% | 78% |
+| all four | 110 | 81% | 99% |
 
 Every rule and decoder check scored 100% on its own: degenerate and out-of-frame boxes,
 duplicate boxes and images, blur, underexposure, and the decoder's wrong-class and
@@ -99,10 +103,31 @@ blurred; both are out of focus.
 | `balance.empty_class`, `balance.rare_class` | classes with no boxes or 5x fewer than the largest |
 | `decoder.*` | zxing-cpp reads a symbol that disagrees with the label: another class, outside the box, or not labelled at all |
 | `detector.*` | a trained detector disagrees: class, box fit, an unlabelled object, or a label it cannot support while it does find the others |
+| `vlm.no_object`, `vlm.wrong_kind` | CLIP, run locally on every box, sees no code, or a 2D code under a 1D label (or the reverse) |
 | `llm.*` | Claude, shown a crop, sees no object, another class, or a loose, cut or shifted box |
 
 Second opinions only report positive evidence. A symbol the decoder cannot read, or one
 the detector misses in a hard frame, says nothing about the label, so neither is reported.
+
+## Vision model on every box
+
+`scripts/clip_review.py` runs CLIP (`openai/clip-vit-base-patch32`), an open
+vision-language model, on a CPU over every labelled box and scores whether the crop
+shows a 1D barcode, a 2D code or nothing. `--vlm` turns a confident disagreement
+(over 0.8) into `vlm.no_object` or `vlm.wrong_kind`. It needs no API key and no
+training data, but it cannot tell QR from Data Matrix or EAN-13 from Code 128.
+
+On the benchmark, `vlm.no_object` is 50% precise (11 of 22) and `vlm.wrong_kind` 40%
+(4 of 10, catching every 1D-for-2D swap). Most false alarms are glare frames where the
+code is washed out to white: labels a person should look at anyway. Without a trained
+detector it lifts recall from 66% to 78%; next to the detector it adds nothing.
+Scores for the benchmark set: [bench/clip-scores.json](bench/clip-scores.json),
+comparison runs in [bench/compare](bench/compare).
+
+```bash
+python scripts/clip_review.py path/to/dataset --out vlm.json   # needs torch and transformers
+uv run labellens scan path/to/dataset --vlm vlm.json
+```
 
 ## Claude review
 

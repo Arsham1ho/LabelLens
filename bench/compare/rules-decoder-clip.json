@@ -1,0 +1,226 @@
+{
+ "checks": [
+  {
+   "check": "decoder.box_cut",
+   "flagged": 1,
+   "true_positives": 1,
+   "precision": 1.0,
+   "caught": {
+    "cut": 1
+   }
+  },
+  {
+   "check": "decoder.box_fit",
+   "flagged": 1,
+   "true_positives": 1,
+   "precision": 1.0,
+   "caught": {
+    "shift": 1
+   }
+  },
+  {
+   "check": "decoder.box_shifted",
+   "flagged": 2,
+   "true_positives": 2,
+   "precision": 1.0,
+   "caught": {
+    "cut": 2
+   }
+  },
+  {
+   "check": "decoder.unlabeled",
+   "flagged": 7,
+   "true_positives": 7,
+   "precision": 1.0,
+   "caught": {
+    "degenerate": 4,
+    "missing": 2,
+    "outside": 1
+   }
+  },
+  {
+   "check": "decoder.wrong_class",
+   "flagged": 2,
+   "true_positives": 2,
+   "precision": 1.0,
+   "caught": {
+    "wrong_class": 2
+   }
+  },
+  {
+   "check": "duplicates.box",
+   "flagged": 5,
+   "true_positives": 5,
+   "precision": 1.0,
+   "caught": {
+    "duplicate": 5
+   }
+  },
+  {
+   "check": "duplicates.image",
+   "flagged": 10,
+   "true_positives": 10,
+   "precision": 1.0,
+   "caught": {
+    "duplicate_image": 10
+   }
+  },
+  {
+   "check": "geometry.degenerate",
+   "flagged": 5,
+   "true_positives": 5,
+   "precision": 1.0,
+   "caught": {
+    "degenerate": 5
+   }
+  },
+  {
+   "check": "geometry.outside",
+   "flagged": 5,
+   "true_positives": 5,
+   "precision": 1.0,
+   "caught": {
+    "outside": 5
+   }
+  },
+  {
+   "check": "quality.blur",
+   "flagged": 10,
+   "true_positives": 10,
+   "precision": 1.0,
+   "caught": {
+    "blur_image": 10
+   }
+  },
+  {
+   "check": "quality.dark",
+   "flagged": 10,
+   "true_positives": 10,
+   "precision": 1.0,
+   "caught": {
+    "dark_image": 10
+   }
+  },
+  {
+   "check": "vlm.no_object",
+   "flagged": 22,
+   "true_positives": 11,
+   "precision": 0.5,
+   "caught": {
+    "shift": 2,
+    "outside": 4,
+    "degenerate": 1,
+    "spurious": 4
+   }
+  },
+  {
+   "check": "vlm.wrong_kind",
+   "flagged": 10,
+   "true_positives": 4,
+   "precision": 0.4,
+   "caught": {
+    "wrong_class": 4
+   }
+  }
+ ],
+ "per_error": {
+  "shift": {
+   "injected": 6,
+   "caught": 3,
+   "recall": 0.5
+  },
+  "loose": {
+   "injected": 6,
+   "caught": 0,
+   "recall": 0.0
+  },
+  "cut": {
+   "injected": 6,
+   "caught": 3,
+   "recall": 0.5
+  },
+  "wrong_class": {
+   "injected": 6,
+   "caught": 5,
+   "recall": 0.8333333333333334
+  },
+  "spurious": {
+   "injected": 6,
+   "caught": 4,
+   "recall": 0.6666666666666666
+  },
+  "duplicate": {
+   "injected": 5,
+   "caught": 5,
+   "recall": 1.0
+  },
+  "degenerate": {
+   "injected": 5,
+   "caught": 5,
+   "recall": 1.0
+  },
+  "outside": {
+   "injected": 5,
+   "caught": 5,
+   "recall": 1.0
+  },
+  "missing": {
+   "injected": 5,
+   "caught": 2,
+   "recall": 0.4
+  },
+  "duplicate_image": {
+   "injected": 10,
+   "caught": 10,
+   "recall": 1.0
+  },
+  "blur_image": {
+   "injected": 10,
+   "caught": 10,
+   "recall": 1.0
+  },
+  "dark_image": {
+   "injected": 10,
+   "caught": 10,
+   "recall": 1.0
+  }
+ },
+ "overall": {
+  "flagged": 84,
+  "true_positives": 67,
+  "precision": 0.7976190476190477,
+  "injected": 80,
+  "recall": 0.775
+ },
+ "meta": {
+  "images": 1010,
+  "boxes": 1016,
+  "classes": [
+   "ean13",
+   "code128",
+   "qr",
+   "datamatrix"
+  ],
+  "timing_s": {
+   "geometry": 0.0,
+   "image_stats": 21.81,
+   "duplicates": 0.41,
+   "quality": 0.0,
+   "balance": 0.0,
+   "decoder": 32.2,
+   "vlm": 0.0
+  },
+  "checks_run": [
+   "geometry",
+   "image_stats",
+   "duplicates",
+   "quality",
+   "balance",
+   "decoder",
+   "vlm"
+  ],
+  "seed": 1,
+  "rate": 0.05,
+  "image_rate": 0.01
+ }
+}

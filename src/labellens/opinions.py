@@ -154,3 +154,40 @@ def detector(ds: Dataset, preds: dict[int, list[dict]], conf: float = 0.5) -> li
                                    f"the detector finds a {ds.classes[p['cls']]} ({p['score']:.2f}) with no label",
                                    {"pred_xyxy": p["xyxy"], "score": p["score"]}))
     return out
+
+
+# ---------------------------------------------------------------- vision-language model
+
+
+KIND = {"ean13": "1d", "code128": "1d", "upca": "1d", "upce": "1d", "ean8": "1d", "code39": "1d",
+        "qr": "2d", "datamatrix": "2d", "aztec": "2d", "pdf417": "2d"}
+
+
+def load_vlm(path: str | Path) -> dict:
+    """Scores written by scripts/clip_review.py: per box id, the probability that the
+    crop shows a 1D barcode, a 2D code or nothing."""
+    data = json.loads(Path(path).read_text())
+    return {int(k): v for k, v in data["boxes"].items()}
+
+
+def vlm(ds: Dataset, scores: dict, threshold: float = 0.8) -> list[Finding]:
+    """An open vision-language model (CLIP) looks at every box.
+
+    It can tell a 1D barcode from a 2D code from an empty surface, not QR from
+    Data Matrix or EAN-13 from Code 128, so it only judges the kind of code."""
+    out = []
+    for b in ds.boxes.values():
+        s = scores.get(b.id)
+        kind = KIND.get(_norm(ds.classes[b.cls]).replace("-", ""))
+        if s is None or kind is None:
+            continue
+        p = s["probs"]
+        other = "2d" if kind == "1d" else "1d"
+        if p["none"] > threshold:
+            out.append(Finding("vlm.no_object", "box", b.image_id, b.id, 0.3 + p["none"] / 2,
+                               f"the vision model sees no code in this box ({p['none']:.0%} sure)", {"probs": p}))
+        elif p[other] > threshold:
+            out.append(Finding("vlm.wrong_kind", "box", b.image_id, b.id, 0.3 + p[other] / 2,
+                               f"labelled {ds.classes[b.cls]} ({kind.upper()}), the vision model sees a {other.upper()} code ({p[other]:.0%} sure)",
+                               {"probs": p}))
+    return out

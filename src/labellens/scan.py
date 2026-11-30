@@ -15,7 +15,7 @@ from .dataset import Dataset
 RULES = ("geometry", "duplicates", "quality", "balance", "decoder")
 
 
-def scan(ds: Dataset, predictions: str | Path | None = None, llm: dict | None = None,
+def scan(ds: Dataset, predictions: str | Path | None = None, llm: dict | None = None, vlm: str | Path | None = None,
          only: tuple[str, ...] = RULES, log=print) -> tuple[list[Finding], dict]:
     timing = {}
     findings: list[Finding] = []
@@ -45,6 +45,9 @@ def scan(ds: Dataset, predictions: str | Path | None = None, llm: dict | None = 
     if predictions:
         preds = opinions.load_predictions(predictions)
         run("detector", lambda: opinions.detector(ds, preds))
+    if vlm:
+        scores = opinions.load_vlm(vlm)
+        run("vlm", lambda: opinions.vlm(ds, scores))
     if llm:
         from .vision_llm import Reviewer, review_boxes
 

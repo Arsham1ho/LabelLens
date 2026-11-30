@@ -93,6 +93,8 @@ def main() -> None:
     ap.add_argument("--model-note", default="")
     ap.add_argument("--out", type=Path, default=Path("site"))
     ap.add_argument("--docs", type=Path, help="also write README images here")
+    ap.add_argument("--compare", action="append", default=[], metavar="LABEL=BENCH_DIR",
+                    help="extra bench runs to compare (rules only, with the vision model, ...)")
     a = ap.parse_args()
     out = a.out
     if out.exists():
@@ -111,6 +113,22 @@ def main() -> None:
     o, m = res["overall"], res["meta"]
     rules = [r for r in res["checks"] if not r["check"].startswith("detector.")]
     rtp, rfl = sum(r["true_positives"] for r in rules), sum(r["flagged"] for r in rules)
+
+    compare_html = ""
+    if a.compare:
+        trs = []
+        for item in a.compare:
+            label, d = item.split("=", 1)
+            co = json.loads((Path(d) / "bench.json").read_text())["overall"]
+            trs.append(f"<tr><td>{html.escape(label)}</td><td class=num>{co['flagged']}</td><td class=num>{co['precision']:.0%}</td>"
+                       f"<td class=num>{co['recall']:.0%}</td></tr>")
+        compare_html = f"""<h3>Which second opinion helps</h3>
+<p>The same {o['injected']} errors, scored with different sets of checks. CLIP, an open vision-language model, runs on a CPU with no
+training data and judges every box; it can tell a 1D barcode from a 2D code from an empty surface, not one 1D symbology from another.
+Without a detector it raises recall from rules alone; next to a trained detector it adds nothing and costs precision, because its false
+alarms are frames where glare has washed the code out.</p>
+<div class="table-wrap"><table><thead><tr><th>Checks</th><th class=num>Flagged</th><th class=num>Precision</th><th class=num>Recall</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table></div>"""
 
     real_html = ""
     if a.real_scan and (a.real_scan / "findings.json").exists():
@@ -135,7 +153,7 @@ both genuinely out of focus.</p><div class="cards">{''.join(tiles)}</div></secti
 <header class="glass hero">
   <h1>Find the wrong labels<br>before a model learns them.</h1>
   <p class="lead">LabelLens audits object-detection datasets (COCO or YOLO). Rule checks catch broken boxes, duplicates and bad
-  images; a barcode decoder, a trained detector and, optionally, Claude give a second opinion on every label. Every check's precision
+  images; a barcode decoder, a trained detector, a local vision-language model and, optionally, Claude give a second opinion on every label. Every check's precision
   is measured on a dataset with known, injected errors.</p>
   <div class="cta"><a class="btn btn-primary" href="{REPO}">View on GitHub</a><a class="btn btn-glass" href="report/index.html">Demo report</a>
   <a class="btn btn-glass" href="#bench">Benchmark</a></div>
@@ -157,7 +175,8 @@ what a second opinion saw is <span class="key" style="background:#338ced"></span
 damaged one of nine ways, plus duplicated, blurred and underexposed images. A finding is correct when it points at an injected error;
 the base set's own labels are exact, so everything else counts against the check. {html.escape(a.model_note)}</p>
 {precision}
-<h3>Recall by error type</h3>{recall}</section>
+<h3>Recall by error type</h3>{recall}
+{compare_html}</section>
 
 <section class="glass panel" id="how" aria-labelledby="h"><h2 id="h">How it decides</h2>
 <ol class="steps">
@@ -171,6 +190,8 @@ on glare. Underexposed means nothing in the frame is bright, not just a low mean
 of an EAN-13 is a fragment, not a wrong class.</li>
 <li><b>Detector</b>A YOLOv8n trained on separate BarcodeStress images. A label it cannot support is only reported when it does find the other
 objects in that image, so hard frames do not flood the report.</li>
+<li><b>Vision model</b><code>scripts/clip_review.py</code> runs CLIP locally over every box and asks whether it shows a 1D barcode,
+a 2D code or nothing; <code>--vlm</code> turns confident disagreements into findings. Free and needs no training data, but coarse.</li>
 <li><b>Claude (optional)</b><code>--llm</code> sends a crop of every flagged box and a 2% sample to Claude, which answers with structured output:
 is the object there, which class, is the box tight. Answers are cached. Not part of this benchmark: it needs an API key.</li>
 </ol></section>
@@ -181,6 +202,7 @@ is the object there, which class, is the box tight. Answers are cached. Not part
 <pre><code>git clone {REPO} && cd LabelLens && uv sync
 uv run labellens scan path/to/dataset --out report            # COCO json, folder with annotations/coco.json, or YOLO folder
 uv run labellens scan path/to/dataset --predictions preds.json # add a detector's second opinion
+uv run labellens scan path/to/dataset --vlm vlm.json           # add a local vision model's view of every box
 uv run labellens scan path/to/dataset --llm                    # add Claude's review (needs ANTHROPIC_API_KEY)
 uv run labellens inject path/to/dataset --out injected --rate 0.05
 uv run labellens bench injected --predictions preds.json       # score every check</code></pre>

@@ -21,6 +21,7 @@ def _llm_opts(a) -> dict | None:
 
 
 def _add_llm_args(p) -> None:
+    p.add_argument("--vlm", help="vision-model scores for every box, from scripts/clip_review.py")
     p.add_argument("--llm", action="store_true", help="also ask Claude to review flagged boxes and a sample")
     p.add_argument("--llm-sample", type=float, default=0.02, help="share of all boxes Claude also reviews at random")
     p.add_argument("--llm-max", type=int, default=200, help="most boxes sent to Claude in one run")
@@ -34,7 +35,7 @@ def cmd_scan(a) -> int:
 
     ds = load(a.dataset)
     _log(f"{len(ds.images)} images, {len(ds.boxes)} boxes, classes {ds.classes}")
-    findings, meta = scan(ds, predictions=a.predictions, llm=_llm_opts(a), log=_log)
+    findings, meta = scan(ds, predictions=a.predictions, vlm=a.vlm, llm=_llm_opts(a), log=_log)
     out = Path(a.out)
     save(findings, meta, out)
     write_report(ds, findings, meta, out)
@@ -63,7 +64,7 @@ def cmd_bench(a) -> int:
 
     ds = load(a.injected)
     truth = json.loads((Path(a.injected) / "truth.json").read_text())
-    findings, meta = scan(ds, predictions=a.predictions, llm=_llm_opts(a), log=_log)
+    findings, meta = scan(ds, predictions=a.predictions, vlm=a.vlm, llm=_llm_opts(a), log=_log)
     res = score(findings, truth)
     res["meta"] = {**meta, "seed": truth["seed"], "rate": truth["rate"], "image_rate": truth["image_rate"]}
     out = Path(a.out)
