@@ -45,15 +45,18 @@ else counts against the check.
 
 | | flagged | precision | recall |
 |---|---|---|---|
-| all checks | 94 | **93%** | **96%** of 80 errors |
+| all checks | 93 | **96%** | **99%** of 80 errors |
 | rules and decoder only | 58 | **100%** | 66% |
 
 Every rule and decoder check scored 100% on its own: degenerate and out-of-frame boxes,
 duplicate boxes and images, blur, underexposure, and the decoder's wrong-class and
-box-position findings. The detector raises recall from 66% to 96% (loose, shifted,
-spurious and missing boxes the rules cannot see) at 90% to 100% precision, except its
-class check: 5 of 9, all four misses QR against Data Matrix in the dataset's hardest frames.
-These detector numbers use a YOLOv8n checkpoint after 6 of 30 epochs.
+box-position findings. The detector raises recall from 66% to 99% (loose, shifted,
+spurious and missing boxes the rules cannot see) at 100% precision, except its class
+check: 6 of 10. Three of the four false alarms are QR against Data Matrix at
+confidence 0.77 or less; the one confident miss (0.94) calls a Code 128 an EAN-13. The
+one error nothing caught is a box cut short on a single side.
+The detector is BarcodeStress's YOLOv8n, 30 epochs on 2,550 synthetic images from a
+different seed, so none of these images were in its training set. Raw scores: [bench/results.json](bench/results.json).
 
 ```bash
 uv run labellens inject path/to/dataset --out injected --rate 0.05 --seed 1

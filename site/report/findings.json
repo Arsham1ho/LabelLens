@@ -10,12 +10,12 @@
   ],
   "timing_s": {
    "geometry": 0.0,
-   "image_stats": 46.57,
-   "duplicates": 0.74,
+   "image_stats": 17.35,
+   "duplicates": 0.38,
    "quality": 0.0,
    "balance": 0.0,
-   "decoder": 64.58,
-   "detector": 0.02
+   "decoder": 25.88,
+   "detector": 0.01
   },
   "checks_run": [
    "geometry",
@@ -102,48 +102,18 @@
   {
    "check": "detector.unlabeled",
    "level": "image",
-   "image_id": 451,
+   "image_id": 122,
    "box_id": null,
-   "score": 0.9941983222961426,
-   "message": "the detector finds a qr (0.99) with no label",
+   "score": 0.9935958981513977,
+   "message": "the detector finds a code128 (0.99) with no label",
    "evidence": {
     "pred_xyxy": [
-     374.68389892578125,
-     197.8562774658203,
-     486.24005126953125,
-     311.931884765625
+     429.536376953125,
+     97.70170593261719,
+     730.4115600585938,
+     296.282470703125
     ],
-    "score": 0.9941983222961426
-   }
-  },
-  {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 443,
-   "box_id": 443,
-   "score": 0.9864895343780518,
-   "message": "labelled code128, detector says qr (0.97)",
-   "evidence": {
-    "pred": "qr",
-    "score": 0.9729790687561035,
-    "iou": 0.9211466699490453
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 132,
-   "box_id": null,
-   "score": 0.9792901277542114,
-   "message": "the detector finds a qr (0.98) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     605.146484375,
-     196.93907165527344,
-     714.6609497070312,
-     308.8724060058594
-    ],
-    "score": 0.9792901277542114
+    "score": 0.9935958981513977
    }
   },
   {
@@ -151,80 +121,38 @@
    "level": "box",
    "image_id": 398,
    "box_id": 398,
-   "score": 0.9784741997718811,
-   "message": "labelled ean13, detector says code128 (0.96)",
+   "score": 0.9923664629459381,
+   "message": "labelled ean13, detector says code128 (0.98)",
    "evidence": {
     "pred": "code128",
-    "score": 0.9569483995437622,
-    "iou": 0.9547054536515254
+    "score": 0.9847329258918762,
+    "iou": 0.9974281002877817
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 484,
-   "box_id": null,
-   "score": 0.9736400246620178,
-   "message": "the detector finds a qr (0.97) with no label",
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 497,
+   "box_id": 497,
+   "score": 0.9906476140022278,
+   "message": "labelled datamatrix, detector says ean13 (0.98)",
    "evidence": {
-    "pred_xyxy": [
-     431.9211730957031,
-     448.837158203125,
-     560.763427734375,
-     581.09033203125
-    ],
-    "score": 0.9736400246620178
+    "pred": "ean13",
+    "score": 0.9812952280044556,
+    "iou": 0.9720208327057435
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 378,
-   "box_id": null,
-   "score": 0.9730436205863953,
-   "message": "the detector finds a code128 (0.97) with no label",
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 443,
+   "box_id": 443,
+   "score": 0.9849847853183746,
+   "message": "labelled code128, detector says qr (0.97)",
    "evidence": {
-    "pred_xyxy": [
-     149.38360595703125,
-     318.9013977050781,
-     798.9887084960938,
-     633.3751220703125
-    ],
-    "score": 0.9730436205863953
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 961,
-   "box_id": null,
-   "score": 0.9691581130027771,
-   "message": "the detector finds a ean13 (0.97) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     251.1195831298828,
-     171.23341369628906,
-     495.91802978515625,
-     440.8624267578125
-    ],
-    "score": 0.9691581130027771
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 836,
-   "box_id": null,
-   "score": 0.9676713943481445,
-   "message": "the detector finds a code128 (0.97) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     62.82708740234375,
-     239.1317596435547,
-     608.734619140625,
-     461.4259033203125
-    ],
-    "score": 0.9676713943481445
+    "pred": "qr",
+    "score": 0.9699695706367493,
+    "iou": 0.966594331821959
    }
   },
   {
@@ -232,16 +160,50 @@
    "level": "image",
    "image_id": 772,
    "box_id": null,
-   "score": 0.9567425847053528,
-   "message": "the detector finds a code128 (0.96) with no label",
+   "score": 0.9833524227142334,
+   "message": "the detector finds a code128 (0.98) with no label",
    "evidence": {
     "pred_xyxy": [
-     352.74609375,
-     289.8592529296875,
-     545.2595825195312,
-     404.67645263671875
+     356.6068115234375,
+     292.012451171875,
+     543.46484375,
+     404.0205078125
     ],
-    "score": 0.9567425847053528
+    "score": 0.9833524227142334
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 484,
+   "box_id": null,
+   "score": 0.9829239249229431,
+   "message": "the detector finds a qr (0.98) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     432.83160400390625,
+     451.4197998046875,
+     561.35400390625,
+     580.1678466796875
+    ],
+    "score": 0.9829239249229431
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 525,
+   "box_id": null,
+   "score": 0.9811639189720154,
+   "message": "the detector finds a code128 (0.98) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     388.266845703125,
+     456.8459777832031,
+     713.53955078125,
+     592.2400512695312
+    ],
+    "score": 0.9811639189720154
    }
   },
   {
@@ -249,12 +211,174 @@
    "level": "box",
    "image_id": 788,
    "box_id": 788,
-   "score": 0.9512832760810852,
-   "message": "labelled code128, detector says qr (0.90)",
+   "score": 0.9787762463092804,
+   "message": "labelled code128, detector says qr (0.96)",
    "evidence": {
     "pred": "qr",
-    "score": 0.9025665521621704,
-    "iou": 0.9342369837096982
+    "score": 0.9575524926185608,
+    "iou": 0.9863883765824532
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 961,
+   "box_id": null,
+   "score": 0.9786425828933716,
+   "message": "the detector finds a ean13 (0.98) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     248.44281005859375,
+     169.98074340820312,
+     500.0995178222656,
+     441.2091369628906
+    ],
+    "score": 0.9786425828933716
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 836,
+   "box_id": null,
+   "score": 0.9785962104797363,
+   "message": "the detector finds a code128 (0.98) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     61.121116638183594,
+     235.32884216308594,
+     613.1077880859375,
+     454.5586242675781
+    ],
+    "score": 0.9785962104797363
+   }
+  },
+  {
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 264,
+   "box_id": 264,
+   "score": 0.9743592143058777,
+   "message": "labelled code128, detector says qr (0.95)",
+   "evidence": {
+    "pred": "qr",
+    "score": 0.9487184286117554,
+    "iou": 0.944155993170717
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 451,
+   "box_id": null,
+   "score": 0.9733548760414124,
+   "message": "the detector finds a qr (0.97) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     375.9860534667969,
+     200.57757568359375,
+     486.71978759765625,
+     311.1541748046875
+    ],
+    "score": 0.9733548760414124
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 378,
+   "box_id": null,
+   "score": 0.9724218845367432,
+   "message": "the detector finds a code128 (0.97) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     150.57437133789062,
+     315.7929992675781,
+     795.0847778320312,
+     633.8125
+    ],
+    "score": 0.9724218845367432
+   }
+  },
+  {
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 220,
+   "box_id": 220,
+   "score": 0.9693391919136047,
+   "message": "labelled code128, detector says ean13 (0.94)",
+   "evidence": {
+    "pred": "ean13",
+    "score": 0.9386783838272095,
+    "iou": 0.983490671811317
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 132,
+   "box_id": null,
+   "score": 0.9690810441970825,
+   "message": "the detector finds a qr (0.97) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     603.4102783203125,
+     197.6967315673828,
+     715.0556640625,
+     307.604248046875
+    ],
+    "score": 0.9690810441970825
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 975,
+   "box_id": null,
+   "score": 0.9666584730148315,
+   "message": "the detector finds a code128 (0.97) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     269.0331726074219,
+     351.8915710449219,
+     826.9649047851562,
+     579.1614990234375
+    ],
+    "score": 0.9666584730148315
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 123,
+   "box_id": null,
+   "score": 0.9554849863052368,
+   "message": "the detector finds a qr (0.96) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     323.451171875,
+     277.89215087890625,
+     413.0860900878906,
+     369.307373046875
+    ],
+    "score": 0.9554849863052368
+   }
+  },
+  {
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 979,
+   "box_id": null,
+   "score": 0.9534077644348145,
+   "message": "the detector finds a qr (0.95) with no label",
+   "evidence": {
+    "pred_xyxy": [
+     195.4121551513672,
+     248.83616638183594,
+     288.3026428222656,
+     340.24871826171875
+    ],
+    "score": 0.9534077644348145
    }
   },
   {
@@ -400,35 +524,31 @@
   {
    "check": "detector.unlabeled",
    "level": "image",
-   "image_id": 122,
+   "image_id": 117,
    "box_id": null,
-   "score": 0.9498084783554077,
-   "message": "the detector finds a code128 (0.95) with no label",
+   "score": 0.9405831694602966,
+   "message": "the detector finds a qr (0.94) with no label",
    "evidence": {
     "pred_xyxy": [
-     428.28521728515625,
-     100.30805969238281,
-     730.9421997070312,
-     298.7191162109375
+     400.0527038574219,
+     211.5323028564453,
+     493.2342529296875,
+     255.26211547851562
     ],
-    "score": 0.9498084783554077
+    "score": 0.9405831694602966
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 975,
-   "box_id": null,
-   "score": 0.9494650363922119,
-   "message": "the detector finds a code128 (0.95) with no label",
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 20,
+   "box_id": 20,
+   "score": 0.9405786097049713,
+   "message": "labelled qr, detector says datamatrix (0.88)",
    "evidence": {
-    "pred_xyxy": [
-     265.3663330078125,
-     362.0169982910156,
-     823.9990234375,
-     579.2852783203125
-    ],
-    "score": 0.9494650363922119
+    "pred": "datamatrix",
+    "score": 0.8811572194099426,
+    "iou": 0.8478518635173072
    }
   },
   {
@@ -441,36 +561,6 @@
    "evidence": {
     "p99": 30.0,
     "mean": 27.57305335998535
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 979,
-   "box_id": null,
-   "score": 0.9347172975540161,
-   "message": "the detector finds a qr (0.93) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     194.55157470703125,
-     248.66502380371094,
-     290.31231689453125,
-     338.1570129394531
-    ],
-    "score": 0.9347172975540161
-   }
-  },
-  {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 468,
-   "box_id": 468,
-   "score": 0.932123064994812,
-   "message": "labelled qr, detector says datamatrix (0.86)",
-   "evidence": {
-    "pred": "datamatrix",
-    "score": 0.864246129989624,
-    "iou": 0.8857533771323212
    }
   },
   {
@@ -498,40 +588,6 @@
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 123,
-   "box_id": null,
-   "score": 0.9296516180038452,
-   "message": "the detector finds a qr (0.93) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     325.5399475097656,
-     278.790771484375,
-     412.0175476074219,
-     368.4833679199219
-    ],
-    "score": 0.9296516180038452
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 525,
-   "box_id": null,
-   "score": 0.925342857837677,
-   "message": "the detector finds a code128 (0.93) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     384.8741760253906,
-     458.717041015625,
-     710.9057006835938,
-     589.3193359375
-    ],
-    "score": 0.925342857837677
-   }
-  },
-  {
    "check": "geometry.outside",
    "level": "box",
    "image_id": 979,
@@ -555,29 +611,20 @@
    }
   },
   {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 264,
-   "box_id": 264,
-   "score": 0.9136191308498383,
-   "message": "labelled code128, detector says qr (0.83)",
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 623,
+   "box_id": null,
+   "score": 0.9198940992355347,
+   "message": "the detector finds a datamatrix (0.92) with no label",
    "evidence": {
-    "pred": "qr",
-    "score": 0.8272382616996765,
-    "iou": 0.9168276023150403
-   }
-  },
-  {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 416,
-   "box_id": 416,
-   "score": 0.9062787592411041,
-   "message": "labelled qr, detector says datamatrix (0.81)",
-   "evidence": {
-    "pred": "datamatrix",
-    "score": 0.8125575184822083,
-    "iou": 0.9122644844687022
+    "pred_xyxy": [
+     237.42161560058594,
+     526.5857543945312,
+     286.94696044921875,
+     549.401611328125
+    ],
+    "score": 0.9198940992355347
    }
   },
   {
@@ -789,6 +836,19 @@
    }
   },
   {
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 33,
+   "box_id": 33,
+   "score": 0.8839079439640045,
+   "message": "labelled qr, detector says datamatrix (0.77)",
+   "evidence": {
+    "pred": "datamatrix",
+    "score": 0.767815887928009,
+    "iou": 0.7719956751715892
+   }
+  },
+  {
    "check": "quality.dark",
    "level": "image",
    "image_id": 295,
@@ -848,36 +908,6 @@
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 623,
-   "box_id": null,
-   "score": 0.8265153765678406,
-   "message": "the detector finds a datamatrix (0.83) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     236.17140197753906,
-     528.1575317382812,
-     287.9360656738281,
-     551.1903686523438
-    ],
-    "score": 0.8265153765678406
-   }
-  },
-  {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 595,
-   "box_id": 595,
-   "score": 0.8258338272571564,
-   "message": "labelled datamatrix, detector says qr (0.65)",
-   "evidence": {
-    "pred": "qr",
-    "score": 0.6516676545143127,
-    "iou": 0.9364358040363139
-   }
-  },
-  {
    "check": "quality.blur",
    "level": "image",
    "image_id": 1000,
@@ -902,19 +932,6 @@
    }
   },
   {
-   "check": "detector.wrong_class",
-   "level": "box",
-   "image_id": 20,
-   "box_id": 20,
-   "score": 0.8108589947223663,
-   "message": "labelled qr, detector says datamatrix (0.62)",
-   "evidence": {
-    "pred": "datamatrix",
-    "score": 0.6217179894447327,
-    "iou": 0.688040234569838
-   }
-  },
-  {
    "check": "quality.blur",
    "level": "image",
    "image_id": 984,
@@ -924,24 +941,6 @@
    "evidence": {
     "box_edge": 0.5206455588340759,
     "lap_grad": 0.016532449051737785
-   }
-  },
-  {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 84,
-   "box_id": 84,
-   "score": 0.8041166908182209,
-   "message": "the detector's box (0.88) overlaps this one with IoU 0.20: loose, cut or shifted",
-   "evidence": {
-    "iou": 0.19588330918177904,
-    "score": 0.8802919983863831,
-    "pred_xyxy": [
-     671.3314208984375,
-     189.580810546875,
-     748.5502319335938,
-     240.3812713623047
-    ]
    }
   },
   {
@@ -989,20 +988,21 @@
    }
   },
   {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 117,
-   "box_id": null,
-   "score": 0.7980777621269226,
-   "message": "the detector finds a qr (0.80) with no label",
+   "check": "detector.box_fit",
+   "level": "box",
+   "image_id": 84,
+   "box_id": 84,
+   "score": 0.7960875411500982,
+   "message": "the detector's box (0.95) overlaps this one with IoU 0.20: loose, cut or shifted",
    "evidence": {
+    "iou": 0.20391245884990183,
+    "score": 0.9474468231201172,
     "pred_xyxy": [
-     397.9224853515625,
-     210.89039611816406,
-     493.2935485839844,
-     257.2440490722656
-    ],
-    "score": 0.7980777621269226
+     672.7223510742188,
+     190.8857879638672,
+     750.7662353515625,
+     239.73643493652344
+    ]
    }
   },
   {
@@ -1020,14 +1020,14 @@
   {
    "check": "detector.wrong_class",
    "level": "box",
-   "image_id": 706,
-   "box_id": 706,
-   "score": 0.771342933177948,
-   "message": "labelled datamatrix, detector says qr (0.54)",
+   "image_id": 982,
+   "box_id": 982,
+   "score": 0.775902509689331,
+   "message": "labelled qr, detector says datamatrix (0.55)",
    "evidence": {
-    "pred": "qr",
-    "score": 0.542685866355896,
-    "iou": 0.9317633863590831
+    "pred": "datamatrix",
+    "score": 0.5518050193786621,
+    "iou": 0.8136869830762362
    }
   },
   {
@@ -1043,6 +1043,37 @@
    }
   },
   {
+   "check": "detector.wrong_class",
+   "level": "box",
+   "image_id": 501,
+   "box_id": 501,
+   "score": 0.7541034519672394,
+   "message": "labelled qr, detector says datamatrix (0.51)",
+   "evidence": {
+    "pred": "datamatrix",
+    "score": 0.5082069039344788,
+    "iou": 0.8339490001477243
+   }
+  },
+  {
+   "check": "detector.box_fit",
+   "level": "box",
+   "image_id": 533,
+   "box_id": 533,
+   "score": 0.7539737036302839,
+   "message": "the detector's box (0.92) overlaps this one with IoU 0.25: loose, cut or shifted",
+   "evidence": {
+    "iou": 0.24602629636971607,
+    "score": 0.9160408973693848,
+    "pred_xyxy": [
+     347.9964904785156,
+     397.075927734375,
+     458.3880920410156,
+     455.7496643066406
+    ]
+   }
+  },
+  {
    "check": "detector.unsupported",
    "level": "box",
    "image_id": 138,
@@ -1050,7 +1081,18 @@
    "score": 0.75,
    "message": "the detector finds the other objects in this image but nothing here",
    "evidence": {
-    "best_iou": 0.015093599668172426
+    "best_iou": 0.013822784941011816
+   }
+  },
+  {
+   "check": "detector.unsupported",
+   "level": "box",
+   "image_id": 202,
+   "box_id": 1007,
+   "score": 0.75,
+   "message": "the detector finds the other objects in this image but nothing here",
+   "evidence": {
+    "best_iou": 0.0
    }
   },
   {
@@ -1094,25 +1136,7 @@
    "score": 0.75,
    "message": "the detector finds the other objects in this image but nothing here",
    "evidence": {
-    "best_iou": 0.009752237677407889
-   }
-  },
-  {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 322,
-   "box_id": 322,
-   "score": 0.7487652026377752,
-   "message": "the detector's box (0.90) overlaps this one with IoU 0.25: loose, cut or shifted",
-   "evidence": {
-    "iou": 0.25123479736222476,
-    "score": 0.9011741876602173,
-    "pred_xyxy": [
-     651.2495727539062,
-     321.0423583984375,
-     737.848876953125,
-     403.1562805175781
-    ]
+    "best_iou": 0.01149073310852407
    }
   },
   {
@@ -1140,6 +1164,42 @@
    }
   },
   {
+   "check": "detector.box_fit",
+   "level": "box",
+   "image_id": 322,
+   "box_id": 322,
+   "score": 0.7384917473146768,
+   "message": "the detector's box (0.97) overlaps this one with IoU 0.26: loose, cut or shifted",
+   "evidence": {
+    "iou": 0.26150825268532324,
+    "score": 0.970615565776825,
+    "pred_xyxy": [
+     652.9678955078125,
+     321.7868957519531,
+     737.2593383789062,
+     404.7437438964844
+    ]
+   }
+  },
+  {
+   "check": "detector.box_fit",
+   "level": "box",
+   "image_id": 907,
+   "box_id": 907,
+   "score": 0.7265924768550407,
+   "message": "the detector's box (0.97) overlaps this one with IoU 0.27: loose, cut or shifted",
+   "evidence": {
+    "iou": 0.27340752314495936,
+    "score": 0.974349319934845,
+    "pred_xyxy": [
+     231.08383178710938,
+     444.0914306640625,
+     433.5116271972656,
+     597.9329223632812
+    ]
+   }
+  },
+  {
    "check": "quality.blur",
    "level": "image",
    "image_id": 454,
@@ -1154,18 +1214,18 @@
   {
    "check": "detector.box_fit",
    "level": "box",
-   "image_id": 907,
-   "box_id": 907,
-   "score": 0.7103146729376035,
-   "message": "the detector's box (0.94) overlaps this one with IoU 0.29: loose, cut or shifted",
+   "image_id": 34,
+   "box_id": 34,
+   "score": 0.7104466696794909,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.29: loose, cut or shifted",
    "evidence": {
-    "iou": 0.2896853270623964,
-    "score": 0.9436696767807007,
+    "iou": 0.28955333032050906,
+    "score": 0.9846429824829102,
     "pred_xyxy": [
-     229.78350830078125,
-     440.9306335449219,
-     436.77099609375,
-     600.3406372070312
+     463.0567626953125,
+     244.71763610839844,
+     789.4229125976562,
+     515.3430786132812
     ]
    }
   },
@@ -1178,41 +1238,6 @@
    "message": "box extends 11 px outside the 960x720 image",
    "evidence": {
     "over_px": 10.970000000000027
-   }
-  },
-  {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 34,
-   "box_id": 34,
-   "score": 0.7081798836953773,
-   "message": "the detector's box (0.97) overlaps this one with IoU 0.29: loose, cut or shifted",
-   "evidence": {
-    "iou": 0.2918201163046227,
-    "score": 0.9740603566169739,
-    "pred_xyxy": [
-     464.0742492675781,
-     245.0396270751953,
-     788.679931640625,
-     519.2628784179688
-    ]
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 73,
-   "box_id": null,
-   "score": 0.7071518898010254,
-   "message": "the detector finds a ean13 (0.71) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     599.3291015625,
-     2.318315267562866,
-     960.0,
-     215.05667114257812
-    ],
-    "score": 0.7071518898010254
    }
   },
   {
@@ -1241,18 +1266,18 @@
   {
    "check": "detector.box_fit",
    "level": "box",
-   "image_id": 670,
-   "box_id": 670,
-   "score": 0.6870657563959692,
-   "message": "the detector's box (0.62) overlaps this one with IoU 0.31: loose, cut or shifted",
+   "image_id": 816,
+   "box_id": 816,
+   "score": 0.6855230570870505,
+   "message": "the detector's box (0.94) overlaps this one with IoU 0.31: loose, cut or shifted",
    "evidence": {
-    "iou": 0.31293424360403077,
-    "score": 0.6151477694511414,
+    "iou": 0.31447694291294953,
+    "score": 0.9419685006141663,
     "pred_xyxy": [
-     385.8155822753906,
-     361.4613952636719,
-     781.4735107421875,
-     554.2444458007812
+     119.94883728027344,
+     69.87293243408203,
+     871.5841674804688,
+     367.8285827636719
     ]
    }
   },
@@ -1261,34 +1286,34 @@
    "level": "box",
    "image_id": 279,
    "box_id": 279,
-   "score": 0.6805557049787871,
-   "message": "the detector's box (0.96) overlaps this one with IoU 0.32: loose, cut or shifted",
+   "score": 0.6769663953467894,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.32: loose, cut or shifted",
    "evidence": {
-    "iou": 0.31944429502121285,
-    "score": 0.9601753950119019,
+    "iou": 0.3230336046532106,
+    "score": 0.9845908880233765,
     "pred_xyxy": [
-     344.052001953125,
-     410.3816223144531,
-     648.5348510742188,
-     634.9282836914062
+     342.1419677734375,
+     406.9201965332031,
+     636.1582641601562,
+     631.630859375
     ]
    }
   },
   {
    "check": "detector.box_fit",
    "level": "box",
-   "image_id": 816,
-   "box_id": 816,
-   "score": 0.6782479613150673,
-   "message": "the detector's box (0.93) overlaps this one with IoU 0.32: loose, cut or shifted",
+   "image_id": 841,
+   "box_id": 841,
+   "score": 0.6720523148986108,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.33: loose, cut or shifted",
    "evidence": {
-    "iou": 0.32175203868493274,
-    "score": 0.932581901550293,
+    "iou": 0.3279476851013891,
+    "score": 0.9798770546913147,
     "pred_xyxy": [
-     111.54177856445312,
-     67.48242950439453,
-     878.9716796875,
-     374.0610046386719
+     509.0211486816406,
+     108.7182388305664,
+     818.0819091796875,
+     358.5224609375
     ]
    }
   },
@@ -1308,35 +1333,34 @@
    "level": "box",
    "image_id": 733,
    "box_id": 733,
-   "score": 0.6657766596974317,
-   "message": "the detector's box (0.87) overlaps this one with IoU 0.33: loose, cut or shifted",
+   "score": 0.6636617665019631,
+   "message": "the detector's box (0.97) overlaps this one with IoU 0.34: loose, cut or shifted",
    "evidence": {
-    "iou": 0.3342233403025683,
-    "score": 0.8736063838005066,
+    "iou": 0.336338233498037,
+    "score": 0.9672821164131165,
     "pred_xyxy": [
-     242.63522338867188,
-     338.3081359863281,
-     319.8287048339844,
-     381.00396728515625
+     242.42762756347656,
+     337.5852966308594,
+     320.12945556640625,
+     380.27020263671875
     ]
    }
   },
   {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 841,
-   "box_id": 841,
-   "score": 0.664888824977687,
-   "message": "the detector's box (0.97) overlaps this one with IoU 0.34: loose, cut or shifted",
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 488,
+   "box_id": null,
+   "score": 0.6622728705406189,
+   "message": "the detector finds a qr (0.66) with no label",
    "evidence": {
-    "iou": 0.33511117502231297,
-    "score": 0.9684051275253296,
     "pred_xyxy": [
-     506.57843017578125,
-     110.0980224609375,
-     822.9134521484375,
-     359.4889831542969
-    ]
+     588.1481323242188,
+     373.7672119140625,
+     669.1560668945312,
+     439.2515563964844
+    ],
+    "score": 0.6622728705406189
    }
   },
   {
@@ -1344,16 +1368,16 @@
    "level": "box",
    "image_id": 240,
    "box_id": 240,
-   "score": 0.6508742576046465,
-   "message": "the detector's box (0.96) overlaps this one with IoU 0.35: loose, cut or shifted",
+   "score": 0.66198397078575,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.34: loose, cut or shifted",
    "evidence": {
-    "iou": 0.34912574239535354,
-    "score": 0.9588391780853271,
+    "iou": 0.33801602921425,
+    "score": 0.9766469597816467,
     "pred_xyxy": [
-     412.7052917480469,
-     83.3111801147461,
-     700.9918823242188,
-     308.2645568847656
+     411.8062438964844,
+     84.4256362915039,
+     703.60595703125,
+     299.5985107421875
     ]
    }
   },
@@ -1362,16 +1386,16 @@
    "level": "box",
    "image_id": 27,
    "box_id": 27,
-   "score": 0.6404190775341841,
-   "message": "the detector's box (0.97) overlaps this one with IoU 0.36: loose, cut or shifted",
+   "score": 0.6371412118301836,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.36: loose, cut or shifted",
    "evidence": {
-    "iou": 0.35958092246581586,
-    "score": 0.97421795129776,
+    "iou": 0.3628587881698165,
+    "score": 0.9823744297027588,
     "pred_xyxy": [
-     244.84381103515625,
-     265.19140625,
-     508.9391174316406,
-     408.15625
+     244.20310974121094,
+     265.9036865234375,
+     507.1744384765625,
+     410.78839111328125
     ]
    }
   },
@@ -1385,6 +1409,24 @@
    "evidence": {
     "box_edge": 0.8470274806022644,
     "lap_grad": 0.015484858304262161
+   }
+  },
+  {
+   "check": "detector.box_fit",
+   "level": "box",
+   "image_id": 798,
+   "box_id": 798,
+   "score": 0.6287621441046967,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.37: loose, cut or shifted",
+   "evidence": {
+    "iou": 0.3712378558953034,
+    "score": 0.9781142473220825,
+    "pred_xyxy": [
+     541.0482788085938,
+     344.6251525878906,
+     644.9571533203125,
+     449.5420837402344
+    ]
    }
   },
   {
@@ -1402,37 +1444,36 @@
   {
    "check": "detector.box_fit",
    "level": "box",
-   "image_id": 798,
-   "box_id": 798,
-   "score": 0.6276972566045014,
-   "message": "the detector's box (0.99) overlaps this one with IoU 0.37: loose, cut or shifted",
+   "image_id": 298,
+   "box_id": 298,
+   "score": 0.5433268480609058,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.46: loose, cut or shifted",
    "evidence": {
-    "iou": 0.3723027433954987,
-    "score": 0.9925246834754944,
+    "iou": 0.4566731519390942,
+    "score": 0.9809200763702393,
     "pred_xyxy": [
-     542.4489135742188,
-     345.4554748535156,
-     645.4420776367188,
-     450.7383728027344
+     148.91085815429688,
+     372.5739440917969,
+     395.546875,
+     578.3924560546875
     ]
    }
   },
   {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 298,
-   "box_id": 298,
-   "score": 0.5500373354642498,
-   "message": "the detector's box (0.97) overlaps this one with IoU 0.45: loose, cut or shifted",
+   "check": "detector.unlabeled",
+   "level": "image",
+   "image_id": 923,
+   "box_id": null,
+   "score": 0.5279245972633362,
+   "message": "the detector finds a datamatrix (0.53) with no label",
    "evidence": {
-    "iou": 0.44996266453575023,
-    "score": 0.965145468711853,
     "pred_xyxy": [
-     151.49429321289062,
-     370.9514465332031,
-     397.4736022949219,
-     581.0967407226562
-    ]
+     239.82728576660156,
+     579.5365600585938,
+     352.8562316894531,
+     647.9973754882812
+    ],
+    "score": 0.5279245972633362
    }
   },
   {
@@ -1440,16 +1481,16 @@
    "level": "box",
    "image_id": 749,
    "box_id": 749,
-   "score": 0.5262371073900938,
-   "message": "the detector's box (0.98) overlaps this one with IoU 0.47: loose, cut or shifted",
+   "score": 0.5201750137001231,
+   "message": "the detector's box (0.98) overlaps this one with IoU 0.48: loose, cut or shifted",
    "evidence": {
-    "iou": 0.4737628926099063,
-    "score": 0.978679895401001,
+    "iou": 0.47982498629987697,
+    "score": 0.9782191514968872,
     "pred_xyxy": [
-     230.2798309326172,
-     86.5651626586914,
-     837.4170532226562,
-     440.0443115234375
+     228.07699584960938,
+     82.25662231445312,
+     842.3355712890625,
+     441.33160400390625
     ]
    }
   },
@@ -1458,34 +1499,16 @@
    "level": "box",
    "image_id": 962,
    "box_id": 962,
-   "score": 0.5166721159519534,
-   "message": "the detector's box (0.95) overlaps this one with IoU 0.48: loose, cut or shifted",
-   "evidence": {
-    "iou": 0.4833278840480466,
-    "score": 0.9489738345146179,
-    "pred_xyxy": [
-     481.6432189941406,
-     105.34246826171875,
-     651.6559448242188,
-     252.64524841308594
-    ]
-   }
-  },
-  {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 62,
-   "box_id": 62,
-   "score": 0.5138074309659739,
+   "score": 0.5113073857999497,
    "message": "the detector's box (0.97) overlaps this one with IoU 0.49: loose, cut or shifted",
    "evidence": {
-    "iou": 0.48619256903402613,
-    "score": 0.9729657173156738,
+    "iou": 0.4886926142000502,
+    "score": 0.971721351146698,
     "pred_xyxy": [
-     77.3924560546875,
-     315.20025634765625,
-     430.0470275878906,
-     611.0772705078125
+     481.9920349121094,
+     109.09104919433594,
+     652.5965576171875,
+     253.19070434570312
     ]
    }
   },
@@ -1494,70 +1517,35 @@
    "level": "box",
    "image_id": 893,
    "box_id": 893,
-   "score": 0.5117461689648167,
+   "score": 0.5086106974017859,
    "message": "the detector's box (0.98) overlaps this one with IoU 0.49: loose, cut or shifted",
    "evidence": {
-    "iou": 0.48825383103518327,
-    "score": 0.9782417416572571,
+    "iou": 0.4913893025982141,
+    "score": 0.9844447374343872,
     "pred_xyxy": [
-     201.20050048828125,
-     54.788330078125,
-     553.3353271484375,
-     352.2763977050781
+     204.236572265625,
+     57.296329498291016,
+     554.7495727539062,
+     356.4472351074219
     ]
    }
   },
   {
    "check": "detector.box_fit",
    "level": "box",
-   "image_id": 124,
-   "box_id": 124,
-   "score": 0.5079196147194618,
-   "message": "the detector's box (0.62) overlaps this one with IoU 0.49: loose, cut or shifted",
+   "image_id": 62,
+   "box_id": 62,
+   "score": 0.5073012962677939,
+   "message": "the detector's box (0.99) overlaps this one with IoU 0.49: loose, cut or shifted",
    "evidence": {
-    "iou": 0.4920803852805382,
-    "score": 0.6248610019683838,
+    "iou": 0.4926987037322062,
+    "score": 0.9885385036468506,
     "pred_xyxy": [
-     31.098974227905273,
-     17.996034622192383,
-     658.7758178710938,
-     299.29461669921875
+     77.19279479980469,
+     317.0247802734375,
+     431.48779296875,
+     609.0021362304688
     ]
-   }
-  },
-  {
-   "check": "detector.box_fit",
-   "level": "box",
-   "image_id": 248,
-   "box_id": 248,
-   "score": 0.5077009224227109,
-   "message": "the detector's box (0.90) overlaps this one with IoU 0.49: loose, cut or shifted",
-   "evidence": {
-    "iou": 0.49229907757728913,
-    "score": 0.9041032195091248,
-    "pred_xyxy": [
-     554.3251342773438,
-     421.56524658203125,
-     638.2290649414062,
-     504.7490234375
-    ]
-   }
-  },
-  {
-   "check": "detector.unlabeled",
-   "level": "image",
-   "image_id": 488,
-   "box_id": null,
-   "score": 0.5031023025512695,
-   "message": "the detector finds a qr (0.50) with no label",
-   "evidence": {
-    "pred_xyxy": [
-     591.6742553710938,
-     391.73358154296875,
-     668.383544921875,
-     440.39019775390625
-    ],
-    "score": 0.5031023025512695
    }
   }
  ]
